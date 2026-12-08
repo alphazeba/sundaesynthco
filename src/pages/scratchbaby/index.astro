@@ -51,12 +51,12 @@ import logoImg from '@/assets/scratchbabylogo.png';
 		</div>
 		<h1 id="buy">What's next?</h1>
 		<div class="buttons">
-			<button class="btn btn-trial" onclick="Moonbase.download_product({ product_id: 'scratch-baby' })">
-				Download Trial
-			</button>
-			<button class="btn btn-purchase" disabled onclick="Moonbase.add_to_cart({ product_id: 'scratch-baby', show_cart: true })">
-				Purchase — <span data-moonbase-render="product.scratch-baby.price">TBD</span>
-			</button>
+			<a class="btn btn-trial" href="https://payhip.sundaesynthco.com/b/soj3g">
+				Download Demo
+			</a>
+			<a class="btn btn-purchase" href="https://payhip.sundaesynthco.com/b/7x09I">
+				Buy Now $50
+			</a>
 		</div>
 		<div class="buttons">
 			<a class="btn lesser-button" href="/scratchbaby/manual">
@@ -68,6 +68,7 @@ import logoImg from '@/assets/scratchbabylogo.png';
 		</div>
 	</main>
 </Layout>
+
 <style>
     .empty {
 	background-color: var(--text-body);
@@ -152,33 +153,6 @@ import logoImg from '@/assets/scratchbabylogo.png';
 	clear: both;
     }
 
-    .btn-purchase {
-	position: relative;
-	overflow: hidden;
-    }
-
-    .btn-purchase::after {
-	content: "coming soon";
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-30%, -50%) rotate(30deg);
-	background: var(--text-body);
-	color: var(--dark);
-	font-weight: 700;
-	font-size: 0.7rem;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	padding: 0.35rem 0;
-	width: 110%;
-	text-align: center;
-	white-space: nowrap;
-	pointer-events: none;
-	user-select: none;
-	-webkit-user-select: none;
-	border-top: 2px solid var(--dark);
-	border-bottom: 2px solid var(--dark);
-    }
 
     @media (max-width: 500px) {
 	.video-wrapper {
