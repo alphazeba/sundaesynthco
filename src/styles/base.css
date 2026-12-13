@@ -1,88 +1,84 @@
-@import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
-
 :root {
-    --pink: #efa9da;
-    --pink-tint: rgba(239, 169, 218, 0.1);
-    --darkened-pink: #a86293;
-    --dark: #1a2a35;
-    --bg-color: #1e3241;
-    --text-base: #e8e0d4;
-    --text-body: #fbf1da;
-    --yellow-shadow: #dfc47b;
-    --btn-shadow: rgba(0, 0, 0, 0.3);
-    --gradient-top: rgba(45, 65, 80, 0.4);
-    --gradient-bottom: rgba(30, 50, 65, 0.6);
-    --green: #49796b;
-    --blue: #b3dcf7;
-    --dark-blue: #00a7c1;
+    --ink: #13292F;
+    --ink-soft: #3C5157;
+    --muted: #4A5E63;
+    --cream: #F7F4EE;
+    --sky: #A9D4F2;
+    --pink: #F5A3D7;
+    --mint: #5FE0B8;
+    --shadow: #EDBB5F;
+    --line: #D6DDDE;
 }
+
+* { box-sizing: border-box; }
 
 body {
-    background-color: #bcdcf3;
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Fredoka, system-ui, sans-serif;
 }
 
+a { color: var(--ink); }
+a:hover { color: #1E8A6E; }
+img, video { max-width: 100%; }
+
+.logo {
+    margin: 0;
+    font-family: Shrikhand, serif;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--pink);
+    -webkit-text-stroke: 10px var(--ink);
+    paint-order: stroke fill;
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Buttons */
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    box-sizing: border-box;
-    padding: 1rem 2.5rem;
-    margin: 0 1rem;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1;
-    font-family: inherit;
+    display: inline-block;
     text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-    flex: 1;
-    min-width: 15em;
-    max-width: 20em;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 17px;
+}
+.btn-dark { background: var(--ink); color: #FFFFFF; }
+.btn-dark:hover { color: #FFFFFF; background: #1F3A42; }
+.btn-light { background: #FFFFFF; color: var(--ink); border: 2px solid var(--ink); }
+.btn-big { font-size: 22px; padding: 22px 44px; }
+.btn-pink { background: var(--pink); color: var(--ink); }
+.btn-pink:hover { background: #F8BCE3; color: var(--ink); }
+.btn-ghost { background: none; color: #FFFFFF; border: 2px solid #FFFFFF; padding: 20px 42px; }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
 
-    background: var(--pink);
-    color: var(--dark);
-    border: 2px solid var(--dark);
-}
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px var(--btn-shadow);
+/* Sky gradient, clouds and film textures */
+.sky {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--sky) 100%);
 }
-.btn:disabled {
-    background: var(--darkened-pink);
-    filter: saturate(0.5);
-    cursor: default;
+.tex {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
-.btn:disabled:hover {
-    transform: none;
-    box-shadow: none;
-}
+img.tex { object-fit: cover; }
+.tex-clouds { opacity: 0.7; }
+.tex-film-light { mix-blend-mode: overlay; opacity: 0.51; }
+.tex-film-dark { mix-blend-mode: screen; opacity: 0.36; object-position: center; }
 
-.lesser-button {
-    background: var(--dark-blue);
-}
-.product-page {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 4rem 3rem;
-    background:
-        linear-gradient(180deg, var(--gradient-top) 0%, var(--gradient-bottom) 100%),
-        url('/sky_background.jpg') center / cover no-repeat;
-    background-color: var(--bg-color);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: var(--text-base);
-}
-
-.emoji {
-    font-size: 2em;
-    margin-top: -0.5em;
-    margin-bottom: -0.5em;
-}
 .sr-only {
     position: absolute;
     width: 1px;
@@ -93,38 +89,4 @@ body {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
-}
-
-h1, h2, h3, h4, .segment-title {
-    font-family: 'Shrikhand', cursive;
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    color: var(--pink);
-    margin: 0 0 1.5rem;
-    font-weight: 400;
-    text-align: center;
-    -webkit-text-stroke: 4px var(--dark);
-    paint-order: stroke fill;
-}
-
-h2, h3, h4 {
-    font-size: clamp(1rem, 3vw, 2rem);
-    color: var(--yellow-shadow);
-    text-align: left;
-}
-
-h3, h4 {
-    font-size: clamp(1rem, 2vw, 1.5rem);
-    color: var(--blue);
-}
-
-.manual-page p {
-    margin-left: 2em;
-    margin-right: 2em;
-}
-
-.screenshot-container {
-    position: relative;
-    width: 100%;
-    max-width: 900px;
-    margin-bottom: 1rem;
 }

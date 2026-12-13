@@ -1,0 +1,31 @@
+---
+import { LINKS } from '@/consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<span class="brand">Sundae Synth Co</span>
+	<nav aria-label="Footer">
+		<a href="/scratchbaby">Scratch Baby</a>
+		<a href={LINKS.manual}>Manual</a>
+		<a href={LINKS.feedback}>Send feedback</a>
+		<span>© {year} Sundae Synth Co</span>
+	</nav>
+</footer>
+
+<style>
+	footer {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 40px 24px;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 16px;
+		font-size: 15px;
+		color: var(--ink-soft);
+	}
+	.brand { font-weight: 600; font-size: 18px; color: var(--ink); }
+	nav { display: flex; flex-wrap: wrap; gap: 20px; }
+</style>

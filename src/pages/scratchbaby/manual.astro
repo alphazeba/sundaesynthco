@@ -1,38 +1,82 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '@/layouts/Layout.astro';
 import { Content } from '@/content/scratchbaby_manual.md';
+import { LINKS, PRICE } from '@/consts';
+import filmLight from '@/assets/film-light.jpg';
 ---
 
-<Layout title="Scratch Baby — Manual">
-    <div class="product-page">
-	<main class="manual-page bottom-space">
-	    <Content />
+<Layout title="Scratch Baby – Manual | Sundae Synth Co" description="The Scratch Baby user manual.">
+	<header class="sky manual-hero">
+		<svg class="tex tex-clouds" aria-hidden="true"><rect width="100%" height="100%" filter="url(#sbClouds)"></rect></svg>
+		<Image class="tex tex-film-light" src={filmLight} alt="" aria-hidden="true" loading="eager" />
+		<div class="manual-hero-inner">
+			<a class="back" href="/scratchbaby">← Back to Scratch Baby</a>
+			<p class="logo">Scratch Baby</p>
+			<p class="eyebrow">User manual</p>
+		</div>
+	</header>
+
+	<main class="manual">
+		<article class="prose">
+			<Content />
+		</article>
+		<div class="row actions">
+			<a class="btn btn-dark" href={LINKS.buy}>Buy now – {PRICE}</a>
+			<a class="btn btn-light" href={LINKS.demo}>Download demo</a>
+		</div>
 	</main>
-	<a class="btn lesser-button" href="/scratchbaby">← Back to Scratch Baby</a>
-    </div>
 </Layout>
 
 <style>
-    .bottom-space {
-	margin-bottom: 2rem;
-    }
-    .manual-page {
-	min-height: 100vh;
-	padding: 0 3rem;
-	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-	width: 100%;
-	max-width: 900px;
-    }
+	.manual-hero { padding: 48px 24px 56px; }
+	.manual-hero-inner {
+		position: relative;
+		max-width: 760px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+	}
+	.manual-hero .logo { font-size: 56px; }
+	.back { font-weight: 500; text-decoration: none; margin-bottom: 12px; }
 
-    .back-link {
-	display: inline-block;
-	margin: 1rem 0;
-	font-weight: 700;
-	color: var(--pink);
-	text-decoration: none;
-    }
+	.manual { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+	.actions { margin-top: 48px; }
 
-    .back-link:hover {
-	text-decoration: underline;
-    }
+	/* Markdown content */
+	.prose { font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+	/* The page header already shows the title */
+	.prose :global(h1:first-child) { display: none; }
+	.prose :global(h1),
+	.prose :global(h2) {
+		margin: 48px 0 16px;
+		padding-top: 24px;
+		border-top: 1px solid var(--line);
+		font-size: 30px;
+		font-weight: 600;
+		line-height: 1.15;
+		color: var(--ink);
+	}
+	.prose :global(h2:first-of-type) { margin-top: 0; padding-top: 0; border-top: none; }
+	.prose :global(h3) {
+		margin: 28px 0 6px;
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #1E8A6E;
+	}
+	.prose :global(h4) { margin: 20px 0 4px; font-size: 18px; font-weight: 600; color: var(--ink); }
+	.prose :global(p) { margin: 0 0 14px; }
+	.prose :global(ul),
+	.prose :global(ol) { padding-left: 1.25em; margin: 0 0 14px; }
+	.prose :global(li) { margin-bottom: 6px; }
+	.prose :global(strong) { color: var(--ink); font-weight: 600; }
+	.prose :global(img) { border-radius: 12px; border: 3px solid var(--ink); }
+
+	@media (max-width: 600px) {
+		.manual-hero .logo { font-size: 44px; }
+	}
 </style>
