@@ -150,7 +150,7 @@ const modes = [
 	.steps { display: grid; gap: 28px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	.step {
 		--accent: var(--mint);
-		background: #34565F;
+		background: #466B76;
 		border: 3px solid var(--ink);
 		border-radius: 18px;
 		padding: 28px;
@@ -165,10 +165,7 @@ const modes = [
 	.step-num { font-size: 15px; font-weight: 600; color: var(--accent); }
 	.step h3 { margin: 0; font-weight: 600; font-size: 26px; }
 	.step p { margin: 0; font-size: 17px; line-height: 1.55; color: #D3E0E2; }
-	.step.vibe { --accent: var(--pink); background: #FFFFFF; color: var(--ink); }
-	/* Pink on white needs the ink outline, same treatment as the logo */
-	.step.vibe h3 { color: var(--pink); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
-	.step.vibe p { color: var(--ink-soft); }
+	.step.vibe { --accent: var(--pink); }
 	.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 600; }
 	.modes span { padding: 6px 12px; border-radius: 8px; }
 	.how-link { align-self: flex-start; color: #FFFFFF; font-size: 17px; font-weight: 500; }
