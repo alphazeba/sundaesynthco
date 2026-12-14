@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '@/layouts/Layout.astro';
+import Carousel from '@/components/Carousel.astro';
+import Player from '@/components/Player.astro';
+import { LINKS, PRICE } from '@/consts';
+
+import filmLight from '@/assets/film-light.jpg';
+import filmDark from '@/assets/film-dark.jpg';
+
+const tracks = [
+	{ name: 'Alright!', desc: 'Murder a sample', src: '/audio/alright.mp3', color: '#2BA582', ink: '#FFFFFF' },
+	{ name: 'Ghosty', desc: 'Emote a drone', src: '/audio/ghosty2.mp3', color: '#EDBB5F', ink: '#13292F' },
+	{ name: 'Horns', desc: 'Hip-hop?', src: '/audio/horns.mp3', color: '#4BA9E0', ink: '#13292F' },
+	{ name: 'Heavyweight', desc: 'Lofi jam', src: '/audio/heavyweight.mp3', color: '#E0602B', ink: '#FFFFFF' },
+];
+
+const modes = [
+	{ label: 'Play', bg: '#2BA582', fg: '#FFFFFF' },
+	{ label: 'Reverse', bg: '#EDBB5F', fg: '#13292F' },
+	{ label: 'Cue only', bg: '#4BA9E0', fg: '#13292F' },
+	{ label: 'Fader', bg: '#E0602B', fg: '#FFFFFF' },
+];
+---
+
+<Layout
+	canonical="/scratchbaby/"
+	title="Scratch Baby – Playable Turntable Sampler | Sundae Synth Co"
+	description="Scratch Baby is a playable turntable sampler. Scratch, slow down, speed up and glide between pitches from your MIDI keyboard. AU, VST3 and Standalone."
+>
+	<header class="sky hero-wrap">
+		<svg class="tex tex-clouds" aria-hidden="true"><rect width="100%" height="100%" filter="url(#sbClouds)"></rect></svg>
+		<Image class="tex tex-film-light" src={filmLight} alt="" aria-hidden="true" loading="eager" />
+		<div class="hero">
+			<div class="hero-head">
+				<h1 class="logo">Scratch Baby</h1>
+				<p class="eyebrow tagline">Playable turntable sampler</p>
+			</div>
+
+			<div class="hero-img">
+				<Carousel />
+			</div>
+
+			<div class="hero-info">
+				<p>
+					Part sampler, part performance instrument, completely fun. Scratch, slow down, speed up and glide
+					between pitches – all from your MIDI keyboard.
+				</p>
+				<div class="row">
+					<a class="btn btn-dark" href={LINKS.buy}>Buy now – {PRICE}</a>
+					<a class="btn btn-light" href={LINKS.demo}>Download demo</a>
+				</div>
+				<div class="tags">
+					<span class="tag">AU</span>
+					<span class="tag">VST3</span>
+					<span class="tag">Standalone</span>
+					<span class="tag">macOS / Windows</span>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<Player tracks={tracks} />
+
+		<section class="how" id="how">
+			<Image class="tex tex-film-dark" src={filmDark} alt="" aria-hidden="true" />
+			<div class="how-inner">
+				<div class="how-head">
+					<p class="eyebrow">How it works</p>
+					<h2>The feel of a turntable. None of the limits.</h2>
+				</div>
+				<div class="steps">
+					<div class="step">
+						<div class="step-num">01</div>
+						<h3>Load a sample</h3>
+						<p>
+							Drop in your own audio or pick a factory sample. The big waveform shows where the record is as
+							you play.
+						</p>
+					</div>
+					<div class="step">
+						<div class="step-num">02</div>
+						<h3>Give each key a move</h3>
+						<p>Mix forward and backward keys for scratches, set your spot with cue keys and cut with the fader.</p>
+						<div class="modes">
+							{modes.map((m) => <span style={{ background: m.bg, color: m.fg }}>{m.label}</span>)}
+						</div>
+					</div>
+					<div class="step">
+						<div class="step-num">03</div>
+						<h3>Shape the articulation</h3>
+						<p>
+							Per-key attack, tune and release. Octave, transpose, fine and interpolation set how the record
+							speeds up, slows down and glides.
+						</p>
+					</div>
+					<div class="step vibe">
+						<div class="step-num">04</div>
+						<h3>Vibe</h3>
+						<p>Nod your head. Get lost in the sauce. Forget to eat lunch.</p>
+					</div>
+				</div>
+				<a class="how-link" href={LINKS.manual}>Read the manual</a>
+				<div class="cta">
+					<a class="btn btn-big btn-pink" href={LINKS.buy}>Buy now – {PRICE}</a>
+					<a class="btn btn-big btn-ghost" href={LINKS.demo}>Download demo</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	/* Hero */
+	.hero-wrap { padding: 72px 24px; }
+	.hero {
+		position: relative;
+		max-width: 1120px;
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		grid-template-areas: 'img head' 'img info';
+		column-gap: 56px;
+		row-gap: 24px;
+	}
+	.hero-head { grid-area: head; align-self: end; display: flex; flex-direction: column; gap: 18px; }
+	.hero-head .logo { font-size: 68px; }
+	.tagline { font-size: 15px; letter-spacing: 0.14em; }
+	.hero-img { grid-area: img; align-self: center; min-width: 0; }
+	.hero-info { grid-area: info; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+	.hero-info p { margin: 0; font-size: 20px; line-height: 1.5; max-width: 520px; }
+	.hero-info .row { margin-top: 8px; }
+	.tags { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 500; }
+	.tag { background: #FFFFFF; border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+
+	/* How it works */
+	.how { position: relative; overflow: hidden; background: linear-gradient(180deg, #17323A 0%, #0F2126 100%); color: #FFFFFF; }
+	.how-inner {
+		position: relative;
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 96px 24px;
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+	.how-head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+	.how-head .eyebrow { color: var(--mint); }
+	.how-head h2 { margin: 0; font-weight: 600; font-size: 44px; line-height: 1.1; }
+	.steps { display: grid; gap: 28px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.step {
+		--accent: var(--mint);
+		background: #466B76;
+		border: 3px solid var(--ink);
+		border-radius: 18px;
+		padding: 28px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		box-shadow: 10px 10px 0 var(--accent);
+	}
+	.step:nth-child(1) { --accent: #2BA582; }
+	.step:nth-child(2) { --accent: #EDBB5F; }
+	.step:nth-child(3) { --accent: #4BA9E0; }
+	.step-num { font-size: 15px; font-weight: 600; color: var(--accent); }
+	.step h3 { margin: 0; font-weight: 600; font-size: 26px; }
+	.step p { margin: 0; font-size: 17px; line-height: 1.55; color: #D3E0E2; }
+	.step.vibe { --accent: var(--pink); }
+	.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 600; }
+	.modes span { padding: 6px 12px; border-radius: 8px; }
+	.how-link { align-self: flex-start; color: #FFFFFF; font-size: 17px; font-weight: 500; }
+	.how-link:hover { color: var(--mint); }
+
+	.cta {
+		border-top: 1px solid rgba(255, 255, 255, 0.15);
+		padding-top: 64px;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 16px;
+	}
+
+	/* Responsive */
+	@media (max-width: 1100px) {
+		.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 900px) {
+		.hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'img' 'info'; row-gap: 32px; }
+		.hero-head,
+		.hero-info { align-items: center; text-align: center; }
+		.hero-info .row,
+		.tags { justify-content: center; }
+	}
+	@media (max-width: 600px) {
+		.steps { grid-template-columns: minmax(0, 1fr); }
+		.hero-head .logo { font-size: 52px; }
+		.how-head h2 { font-size: 36px; }
+	}
+</style>

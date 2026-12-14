@@ -12,7 +12,7 @@ import filmLight from '@/assets/film-light.jpg';
 		<Image class="tex tex-film-light" src={filmLight} alt="" aria-hidden="true" loading="eager" />
 		<div class="manual-hero-inner">
 			<a class="back" href="/scratchbaby">← Back to Scratch Baby</a>
-			<p class="logo">Scratch Baby</p>
+			<h1 class="logo">Scratch Baby</h1>
 			<p class="eyebrow">User manual</p>
 		</div>
 	</header>
@@ -21,9 +21,14 @@ import filmLight from '@/assets/film-light.jpg';
 		<article class="prose">
 			<Content />
 		</article>
+
 		<div class="row actions">
 			<a class="btn btn-dark" href={LINKS.buy}>Buy now – {PRICE}</a>
 			<a class="btn btn-light" href={LINKS.demo}>Download demo</a>
+		</div>
+
+		<div class="cta">
+		    <a class="back" href="/scratchbaby">← Back to Scratch Baby</a>
 		</div>
 	</main>
 </Layout>
@@ -43,7 +48,8 @@ import filmLight from '@/assets/film-light.jpg';
 	.back { font-weight: 500; text-decoration: none; margin-bottom: 12px; }
 
 	.manual { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
-	.actions { margin-top: 48px; }
+	.actions,
+	.cta { margin-top: 48px; }
 
 	/* Markdown content */
 	.prose { font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
