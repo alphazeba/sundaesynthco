@@ -40,7 +40,12 @@ const shareURL = new URL(share.src, Astro.site);
 		{description && <meta name="description" content={description} />}
 		<title>{title}</title>
 		<link rel="canonical" href={canonicalURL} />
+		<!--
+			theme-color is only for the Discord embed stripe. Browsers (Safari especially) also use it to
+			tint the toolbar and overscroll area, so remove it for real visitors. Discord doesn't run JS.
+		-->
 		<meta name="theme-color" content="#2BA582" />
+		<script is:inline>document.querySelector('meta[name="theme-color"]')?.remove();</script>
 
 		<!-- Link previews (Discord, X, iMessage, Slack...) -->
 		<meta property="og:type" content="website" />
